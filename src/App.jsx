@@ -134,6 +134,8 @@ function Contact() {
     if (isSubmitting) return
 
     const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim()
+    console.log("Submit function started");
+    console.log("Formspree endpoint:", endpoint);
     if (!endpoint) {
       setStatus({ type: 'error', message: 'Sorry, your message could not be sent. Please try again.' })
       return
