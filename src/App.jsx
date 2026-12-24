@@ -64,7 +64,7 @@ function Hero() {
             <a className="button button-outline" href="#contact"><Download size={18} /> Download CV</a>
           </div>
           <div className="social-row" aria-label="Social links">
-            <a href="#" aria-label="LinkedIn"><Globe2 size={18} /></a><a href="#" aria-label="GitHub"><Globe2 size={18} /></a><a href="mailto:contact@example.com" aria-label="Email"><Mail size={18} /></a>
+            <a href="#" aria-label="LinkedIn"><Globe2 size={18} /></a><a href="#" aria-label="GitHub"><Globe2 size={18} /></a><a href="mailto:dawitzebene883@gmail.com" aria-label="Email"><Mail size={18} /></a>
           </div>
         </div>
         <div className="hero-visual reveal">
@@ -118,12 +118,92 @@ function ProfileValues() {
 }
 
 function Contact() {
-  const [status, setStatus] = useState('')
-  const submit = (e) => { e.preventDefault(); const data = new FormData(e.currentTarget); if (!data.get('name') || !data.get('email') || !data.get('message')) { setStatus('Please complete all required fields.'); return }; setStatus('Thank you. Your message is ready to be sent.'); e.currentTarget.reset() }
-  return <section className="section contact-section" id="contact"><div className="container contact-grid"><div className="contact-copy reveal"><SectionHeading eyebrow="Contact" title="Let’s discuss engineering possibilities." /><p>Open to professional conversations, technical collaboration, and opportunities in power systems and renewable energy.</p><div className="contact-list"><a href="mailto:contact@example.com"><Mail size={18} /><div><span>Email</span><strong>contact@example.com</strong></div></a><a href="#"><Globe2 size={18} /><div><span>LinkedIn</span><strong>LinkedIn profile</strong></div></a><div><MapPin size={18} /><div><span>Location</span><strong>Ethiopia · Open to remote work</strong></div></div></div></div><form className="contact-form reveal" onSubmit={submit} noValidate><div className="form-row"><label>Name<input name="name" required placeholder="Your name" /></label><label>Email<input name="email" type="email" required placeholder="you@example.com" /></label></div><label>Subject<input name="subject" placeholder="What would you like to discuss?" /></label><label>Message<textarea name="message" required rows="5" placeholder="Write your message" /></label><button className="button" type="submit">Send Message <ArrowRight size={18} /></button>{status && <p className="form-status" role="status">{status}</p>}</form></div></section>
+  const [status, setStatus] = useState({ type: '', message: '' })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const submit = async (event) => {
+    event.preventDefault()
+
+    const form = event.currentTarget
+    if (!form.checkValidity()) {
+      form.reportValidity()
+      setStatus({ type: 'error', message: 'Please complete all required fields correctly.' })
+      return
+    }
+
+    if (isSubmitting) return
+
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim()
+    if (!endpoint) {
+      setStatus({ type: 'error', message: 'Sorry, your message could not be sent. Please try again.' })
+      return
+    }
+
+    setIsSubmitting(true)
+    setStatus({ type: 'loading', message: 'Sending your message…' })
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+
+      if (!response.ok) throw new Error('Formspree submission failed')
+
+      form.reset()
+      setStatus({
+        type: 'success',
+        message: "Thank you for reaching out! Your message has been sent successfully. I'll get back to you soon.",
+      })
+    } catch {
+      setStatus({
+        type: 'error',
+        message: 'Sorry, your message could not be sent. Please try again.',
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return <section className="section contact-section" id="contact">
+    <div className="container contact-grid">
+      <div className="contact-copy reveal">
+        <SectionHeading eyebrow="Contact" title="Let’s discuss engineering possibilities." />
+        <p>Open to professional conversations, technical collaboration, and opportunities in power systems and renewable energy.</p>
+        <div className="contact-list">
+          <a href="mailto:dawitzebene883@gmail.com"><Mail size={18} /><div><span>Email</span><strong>dawitzebene883@gmail.com</strong></div></a>
+          <a href="#"><Globe2 size={18} /><div><span>LinkedIn</span><strong>LinkedIn profile</strong></div></a>
+          <div><MapPin size={18} /><div><span>Location</span><strong>Ethiopia · Open to remote work</strong></div></div>
+        </div>
+      </div>
+
+      <form className="contact-form reveal" onSubmit={submit}>
+        <div className="form-row">
+          <label>Full Name
+            <input name="name" type="text" required minLength="2" autoComplete="name" placeholder="Your full name" />
+          </label>
+          <label>Email Address
+            <input name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
+          </label>
+        </div>
+        <label>Subject
+          <input name="subject" type="text" required minLength="3" placeholder="What would you like to discuss?" />
+        </label>
+        <label>Message
+          <textarea name="message" required minLength="10" rows="5" placeholder="Write your message" />
+        </label>
+        <input name="_gotcha" type="text" tabIndex="-1" autoComplete="off" aria-hidden="true" className="honeypot" />
+        <button className="button" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Sending…' : 'Send Message'} <ArrowRight size={18} />
+        </button>
+        {status.message && <p className={`form-status ${status.type}`} role="status" aria-live="polite">{status.message}</p>}
+      </form>
+    </div>
+  </section>
 }
 
-function Footer() { return <footer><div className="container footer-grid"><div><a className="footer-brand" href="#home"><span className="brand-mark">DE</span><strong>Electrical Engineering Portfolio</strong></a><p>Engineering smarter power solutions for a sustainable future.</p></div><div><span>Navigation</span>{navItems.slice(0, 5).map(([l, i]) => <a key={i} href={`#${i}`}>{l}</a>)}</div><div><span>Connect</span><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="mailto:contact@example.com">Email</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} Personal Portfolio. All rights reserved.</p><a href="#home" aria-label="Back to top"><ArrowUp size={17} /></a></div></footer> }
+function Footer() { return <footer><div className="container footer-grid"><div><a className="footer-brand" href="#home"><span className="brand-mark">DE</span><strong>Electrical Engineering Portfolio</strong></a><p>Engineering smarter power solutions for a sustainable future.</p></div><div><span>Navigation</span>{navItems.slice(0, 5).map(([l, i]) => <a key={i} href={`#${i}`}>{l}</a>)}</div><div><span>Connect</span><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="mailto:dawitzebene883@gmail.com">Email</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} Personal Portfolio. All rights reserved.</p><a href="#home" aria-label="Back to top"><ArrowUp size={17} /></a></div></footer> }
 
 function Home() { useEffect(() => { const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible') }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(el => observer.observe(el)); return () => observer.disconnect() }, []); return <><Navbar /><main><Hero /><About /><Expertise /><Experience /><Projects /><Education /><Certifications /><ProfileValues /><Contact /></main><Footer /></> }
 

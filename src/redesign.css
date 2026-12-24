@@ -416,3 +416,31 @@ footer {
     border-radius: 10px;
     object-position: center;
 }
+
+/* Contact form submission states */
+.honeypot {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+.contact-form .button:disabled {
+    cursor: not-allowed;
+    opacity: .72;
+    transform: none;
+    box-shadow: none;
+}
+
+.form-status.success {
+    color: #087F8C;
+}
+
+.form-status.error {
+    color: #B42318;
+}
+
+.form-status.loading {
+    color: var(--vibrant-blue);
+}
