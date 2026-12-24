@@ -3,12 +3,24 @@ import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUp, Award, BriefcaseBusiness, CheckCircle2, Download, GraduationCap, Globe2, Mail, MapPin, Menu, Network, Sun, Wrench, X, Zap } from 'lucide-react'
 import { projects } from './data/projects'
 import { expertise } from './data/skills'
-import './App.css'
+import visionaryPortrait from './image/Electrical Engineering Visionary.png'
+import solarWorkspace from './image/Solar Energy Engineering Workspace.png'
+import solarProjectImage from './image/project/Solar Energy System Design Workspace.png'
+import circuitProjectImage from './image/project/Electrical Circuit Design Lab.png'
+import installationProjectImage from './image/project/Electrical Installation_ Safe, Reliable, Efficient.png'
+import powerSystemsProjectImage from './image/project/photo_2026-12-24_11-07-29.jpg'
 
 const navItems = [
   ['Home', 'home'], ['About', 'about'], ['Expertise', 'expertise'], ['Experience', 'experience'],
   ['Projects', 'projects'], ['Education', 'education'], ['Contact', 'contact'],
 ]
+
+const projectImages = {
+  'solar-energy-system-design': { src: solarProjectImage, alt: 'Solar energy system design workspace' },
+  'electrical-circuit-design': { src: circuitProjectImage, alt: 'Electrical circuit design laboratory' },
+  'electrical-installation': { src: installationProjectImage, alt: 'Professional electrical installation and safety equipment' },
+  'power-systems-project': { src: powerSystemsProjectImage, alt: 'Power systems transmission and generation project' },
+}
 
 function Navbar() {
   const [open, setOpen] = useState(false)
@@ -57,7 +69,7 @@ function Hero() {
         </div>
         <div className="hero-visual reveal">
           <div className="portrait-frame">
-            <div className="portrait-placeholder"><span>Professional<br />Portrait</span><small>Replace with approved photograph</small></div>
+            <div className="portrait-placeholder"><img src={visionaryPortrait} alt="Electrical engineering professional portrait" /></div>
             <div className="portrait-corner top" /><div className="portrait-corner bottom" />
           </div>
           <div className="floating-note"><Sun size={20} /><div><strong>Renewable Energy</strong><span>Solar system design</span></div></div>
@@ -69,7 +81,7 @@ function Hero() {
 }
 
 function About() {
-  return <section className="section" id="about"><div className="container about-grid"><div className="about-photo reveal"><div className="photo-placeholder"><span>Portrait /<br />Working profile</span></div><div className="experience-chip"><strong>03</strong><span>Years of academic<br />engineering journey</span></div></div><div className="about-copy reveal"><SectionHeading eyebrow="About Me" title="Applying engineering principles to real-world challenges." /><p>I am an Electrical Engineering professional in training with a focused interest in power systems and solar energy. My academic work at Jimma University is complemented by practical remote engineering exposure with a New Zealand-based company.</p><p>I approach every project with a strong foundation in analysis, safety, and clear technical communication—bringing curiosity, responsibility, and a continuous-learning mindset to international collaboration.</p><div className="about-facts"><div><span>Location</span><strong>Ethiopia · Remote</strong></div><div><span>Focus</span><strong>Power & Renewables</strong></div></div></div></div></section>
+  return <section className="section" id="about"><div className="container about-grid"><div className="about-photo reveal"><div className="photo-placeholder"><img src={solarWorkspace} alt="Electrical engineering professional working with solar energy systems" /></div><div className="experience-chip"><strong>03</strong><span>Years of academic<br />engineering journey</span></div></div><div className="about-copy reveal"><SectionHeading eyebrow="About Me" title="Applying engineering principles to real-world challenges." /><p>I am an Electrical Engineering professional in training with a focused interest in power systems and solar energy. My academic work at Jimma University is complemented by practical remote engineering exposure with a New Zealand-based company.</p><p>I approach every project with a strong foundation in analysis, safety, and clear technical communication—bringing curiosity, responsibility, and a continuous-learning mindset to international collaboration.</p><div className="about-facts"><div><span>Location</span><strong>Ethiopia · Remote</strong></div><div><span>Focus</span><strong>Power & Renewables</strong></div></div></div></div></section>
 }
 
 function Expertise() {
@@ -82,7 +94,14 @@ function Experience() {
 }
 
 function Projects() {
-  return <section className="section muted" id="projects"><div className="container"><SectionHeading eyebrow="Featured Projects" title="Selected engineering work." copy="A curated selection of academic and professional project themes. Add verified project details and imagery when available." /><div className="projects-grid">{projects.map((project) => <article className="project-card reveal" key={project.id}><Link className="project-image" to={`/projects/${project.id}`} aria-label={`View ${project.title}`}><div className={`engineering-drawing drawing-${project.accent}`}><span>{project.accent}</span><div className="drawing-line" /><div className="drawing-node n1" /><div className="drawing-node n2" /><div className="drawing-node n3" /></div></Link><div className="project-content"><span>{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tools.map(tool => <small key={tool}>{tool}</small>)}</div><Link className="project-link" to={`/projects/${project.id}`}>View Project Details <ArrowRight size={16} /></Link></div></article>)}</div></div></section>
+  return <section className="section muted" id="projects"><div className="container"><SectionHeading eyebrow="Featured Projects" title="Selected engineering work." copy="A curated selection of academic and professional project themes. Add verified project details and imagery when available." /><div className="projects-grid">{projects.map((project) => {
+    const image = projectImages[project.id]
+    return <article className="project-card reveal" key={project.id}><Link className="project-image" to={`/projects/${project.id}`} aria-label={`View ${project.title}`}>
+      {image
+        ? <img className="project-photo" src={image.src} alt={image.alt} />
+        : <div className={`engineering-drawing drawing-${project.accent}`}><span>{project.accent}</span><div className="drawing-line" /><div className="drawing-node n1" /><div className="drawing-node n2" /><div className="drawing-node n3" /></div>}
+    </Link><div className="project-content"><span>{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tools.map(tool => <small key={tool}>{tool}</small>)}</div><Link className="project-link" to={`/projects/${project.id}`}>View Project Details <ArrowRight size={16} /></Link></div></article>
+  })}</div></div></section>
 }
 
 function Education() {
@@ -108,6 +127,11 @@ function Footer() { return <footer><div className="container footer-grid"><div><
 
 function Home() { useEffect(() => { const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible') }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(el => observer.observe(el)); return () => observer.disconnect() }, []); return <><Navbar /><main><Hero /><About /><Expertise /><Experience /><Projects /><Education /><Certifications /><ProfileValues /><Contact /></main><Footer /></> }
 
-function ProjectDetails() { const { id } = useParams(); const project = projects.find(p => p.id === id) || projects[0]; return <><Navbar /><main className="project-detail"><div className="container"><Link className="back-link" to="/#projects"><ArrowLeft size={17} /> Back to projects</Link><div className="detail-hero"><div><span>{project.category}</span><h1>{project.title}</h1><p>{project.description}</p></div><div className={`detail-visual drawing-${project.accent}`}><span>{project.accent}</span></div></div><div className="detail-grid"><article><h2>Project Overview</h2><p>Add the verified project overview, intended application, and scope here.</p></article><article><h2>Problem Statement</h2><p>Describe the engineering challenge this project addresses.</p></article><article><h2>Engineering Approach</h2><p>Explain the technical methodology, design decisions, and engineering considerations.</p></article><article><h2>Design Process</h2><p>Document diagrams, calculations, review stages, and iterations.</p></article><article><h2>Results</h2><p>Present measurable and verified outcomes only.</p></article><aside><h3>Tools Used</h3>{project.tools.map(tool => <span key={tool}>{tool}</span>)}</aside></div></div></main><Footer /></> }
+function ProjectDetails() {
+  const { id } = useParams()
+  const project = projects.find(p => p.id === id) || projects[0]
+  const image = projectImages[project.id]
+  return <><Navbar /><main className="project-detail"><div className="container"><Link className="back-link" to="/#projects"><ArrowLeft size={17} /> Back to projects</Link><div className="detail-hero"><div><span>{project.category}</span><h1>{project.title}</h1><p>{project.description}</p></div>{image ? <img className="detail-photo" src={image.src} alt={image.alt} /> : <div className={`detail-visual drawing-${project.accent}`}><span>{project.accent}</span></div>}</div><div className="detail-grid"><article><h2>Project Overview</h2><p>Add the verified project overview, intended application, and scope here.</p></article><article><h2>Problem Statement</h2><p>Describe the engineering challenge this project addresses.</p></article><article><h2>Engineering Approach</h2><p>Explain the technical methodology, design decisions, and engineering considerations.</p></article><article><h2>Design Process</h2><p>Document diagrams, calculations, review stages, and iterations.</p></article><article><h2>Results</h2><p>Present measurable and verified outcomes only.</p></article><aside><h3>Tools Used</h3>{project.tools.map(tool => <span key={tool}>{tool}</span>)}</aside></div></div></main><Footer /></>
+}
 
 export default function App() { return <BrowserRouter><Routes><Route path="/" element={<Home />} /><Route path="/projects/:id" element={<ProjectDetails />} /></Routes></BrowserRouter> }

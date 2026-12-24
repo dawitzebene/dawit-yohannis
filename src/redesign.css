@@ -1,0 +1,418 @@
+.about-grid {
+    gap: 76px
+}
+
+.about-photo {
+    height: 520px
+}
+
+.photo-placeholder {
+    border-radius: 10px 10px 54px 10px;
+    border-color: #dde5f0;
+    background: linear-gradient(135deg, rgba(65, 105, 225, .04), rgba(0, 194, 214, .08)), #eef3f8
+}
+
+.experience-chip {
+    right: -28px;
+    bottom: 34px;
+    border-radius: 7px;
+    background: var(--midnight-navy);
+    box-shadow: var(--shadow-soft)
+}
+
+.experience-chip strong {
+    color: var(--electric-cyan)
+}
+
+.expertise-grid {
+    gap: 16px
+}
+
+.expertise-card {
+    min-height: 400px;
+    border-radius: 8px;
+    border-color: #e1e7f0;
+    box-shadow: 0 8px 24px rgba(16, 23, 42, .025)
+}
+
+.expertise-card:hover {
+    border-color: rgba(0, 194, 214, .55);
+    box-shadow: var(--shadow-soft)
+}
+
+.expertise-icon {
+    border-radius: 7px;
+    background: #ecf7f9;
+    color: #009eb1
+}
+
+.expertise-card h3 {
+    font-size: 20px
+}
+
+.expertise-card li svg {
+    color: var(--electric-cyan)
+}
+
+.experience-card {
+    border-radius: 8px;
+    border-color: #dee5ef;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden
+}
+
+.timeline-marker {
+    background: var(--midnight-navy);
+    color: var(--electric-cyan)
+}
+
+.role-label {
+    color: var(--vibrant-blue)
+}
+
+.experience-head h3 {
+    font-size: 28px
+}
+
+.remote-tag {
+    border: 1px solid rgba(0, 194, 214, .22);
+    border-radius: 999px;
+    background: #eafbfc;
+    color: #008a9c
+}
+
+.experience-meta strong {
+    color: var(--slate-grey)
+}
+
+.projects-grid {
+    gap: 24px
+}
+
+.project-card {
+    border-radius: 9px;
+    border-color: #dee5ef
+}
+
+.project-card:hover {
+    box-shadow: 0 24px 55px rgba(16, 23, 42, .12)
+}
+
+.project-image {
+    height: 300px
+}
+
+.project-card:hover .engineering-drawing {
+    transform: scale(1.015)
+}
+
+.engineering-drawing {
+    background: linear-gradient(140deg, #edf3fa, #dde8f4);
+    transition: transform .55s ease
+}
+
+.engineering-drawing:before {
+    background-image: linear-gradient(rgba(65, 105, 225, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(65, 105, 225, .16) 1px, transparent 1px)
+}
+
+.engineering-drawing>span {
+    color: rgba(37, 43, 85, .18)
+}
+
+.drawing-line {
+    background: var(--electric-cyan);
+    box-shadow: 0 0 18px rgba(0, 194, 214, .20)
+}
+
+.drawing-node {
+    background: var(--vibrant-blue);
+    box-shadow: 0 0 0 1px var(--vibrant-blue), 0 8px 20px rgba(65, 105, 225, .22)
+}
+
+.project-content {
+    padding: 28px
+}
+
+.project-content>span {
+    color: var(--vibrant-blue)
+}
+
+.project-content h3 {
+    font-size: 24px
+}
+
+.tag-row small {
+    border-radius: 999px;
+    background: var(--cool-off-white)
+}
+
+.project-link {
+    color: var(--midnight-navy)
+}
+
+.project-link:hover {
+    color: var(--vibrant-blue)
+}
+
+.education-card {
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(16, 23, 42, .04)
+}
+
+.education-icon {
+    border-radius: 7px;
+    background: var(--deep-indigo);
+    color: var(--electric-cyan)
+}
+
+.education-card div>span,
+.education-status b {
+    color: var(--vibrant-blue)
+}
+
+.cert-section {
+    background: var(--midnight-navy)
+}
+
+.cert-section .eyebrow {
+    color: var(--electric-cyan)
+}
+
+.cert-grid {
+    gap: 16px
+}
+
+.cert-card {
+    border-radius: 8px;
+    border-color: rgba(139, 233, 240, .13);
+    background: rgba(255, 255, 255, .025)
+}
+
+.cert-card:hover {
+    border-color: rgba(0, 194, 214, .48);
+    transform: translateY(-4px)
+}
+
+.cert-card>svg {
+    color: var(--electric-cyan)
+}
+
+.values-section {
+    background: var(--white)
+}
+
+.values-grid {
+    border-radius: 8px;
+    border-color: var(--line);
+    overflow: hidden
+}
+
+.values-grid article {
+    border-color: var(--line)
+}
+
+.values-grid article:hover {
+    background: #f8fbff
+}
+
+.values-grid article>span {
+    color: var(--electric-cyan)
+}
+
+.contact-section {
+    background: linear-gradient(135deg, #f3f6fb 0%, #edf4fa 100%)
+}
+
+.contact-grid {
+    gap: 72px
+}
+
+.contact-form {
+    border-radius: 10px;
+    border-color: #dee5ef;
+    box-shadow: var(--shadow-soft)
+}
+
+.contact-form input,
+.contact-form textarea {
+    border-radius: 6px;
+    border-color: #d9e1ec;
+    background: #fbfcfe
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--vibrant-blue);
+    box-shadow: 0 0 0 4px rgba(65, 105, 225, .09)
+}
+
+footer {
+    background: var(--midnight-navy)
+}
+
+.footer-brand .brand-mark {
+    background: var(--electric-cyan);
+    color: var(--midnight-navy)
+}
+
+.footer-grid a:hover {
+    color: var(--soft-sky)
+}
+
+.footer-bottom a {
+    border-radius: 50%;
+    border-color: rgba(139, 233, 240, .24);
+    color: var(--soft-sky)
+}
+
+.detail-visual {
+    border-radius: 10px
+}
+
+.detail-grid aside {
+    border-radius: 8px;
+    background: var(--cool-off-white)
+}
+
+@media(max-width:1000px) {
+    .hero h1 {
+        font-size: 58px
+    }
+
+    .hero-grid {
+        grid-template-columns: 58% 42%
+    }
+
+    .portrait-frame {
+        width: 330px;
+        height: 440px
+    }
+}
+
+@media(max-width:760px) {
+    .section {
+        padding: 76px 0
+    }
+
+    .navbar {
+        height: 68px
+    }
+
+    h2 {
+        font-size: 36px
+    }
+
+    .hero {
+        min-height: auto;
+        background: var(--white)
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr
+    }
+
+    .hero h1 {
+        font-size: 43px
+    }
+
+    .hero-copy>p {
+        font-size: 15px
+    }
+
+    .hero-visual {
+        height: 430px
+    }
+
+    .portrait-frame {
+        width: min(320px, 82vw);
+        height: 390px
+    }
+
+    .floating-note {
+        left: 0
+    }
+
+    .system-badge {
+        right: 0
+    }
+
+    .expertise-grid,
+    .projects-grid,
+    .cert-grid {
+        gap: 14px
+    }
+
+    .expertise-card {
+        min-height: auto
+    }
+
+    .project-image {
+        height: 250px
+    }
+
+    .experience-card {
+        grid-template-columns: 44px 1fr
+    }
+
+    .experience-main {
+        padding: 25px 20px
+    }
+}
+
+@media(max-width:430px) {
+
+    .container,
+    .nav-inner {
+        width: calc(100% - 32px)
+    }
+
+    .hero h1 {
+        font-size: 38px
+    }
+
+    .hero-actions .button {
+        height: 50px
+    }
+
+    .portrait-frame {
+        height: 370px
+    }
+
+    .floating-note {
+        width: 175px
+    }
+
+    .section-heading p {
+        font-size: 15px
+    }
+}
+
+/* Supplied professional photography */
+.portrait-placeholder img,
+.photo-placeholder img,
+.project-photo,
+.detail-photo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.portrait-placeholder img {
+    object-position: center 18%;
+}
+
+.photo-placeholder img {
+    border-radius: 10px 10px 54px 10px;
+    object-position: center;
+}
+
+.project-photo {
+    border-radius: 0;
+}
+
+.detail-photo {
+    height: 250px;
+    border-radius: 10px;
+    object-position: center;
+}
